@@ -18,7 +18,7 @@ export function CategoryBreakdown({ totals, grandTotal, currency }: Props) {
       <h2 className="text-sm font-semibold">Por categoría</h2>
 
       {totals.length === 0 ?
-        <p className="flex h-[220px] items-center justify-center text-sm text-neutral-400">Sin gastos.</p>
+        <p className="flex h-[220px] items-center justify-center text-sm text-white/40">Sin gastos.</p>
       : <ul className="mt-4 space-y-3">
           {totals.map(({ category, total }) => {
             const share = grandTotal > 0 ? (total / grandTotal) * 100 : 0
@@ -34,10 +34,10 @@ export function CategoryBreakdown({ totals, grandTotal, currency }: Props) {
                   </span>
                   <span className="tabular-nums">
                     {formatMoney(total, currency)}
-                    <span className="ml-2 text-xs text-neutral-400">{share.toFixed(0)}%</span>
+                    <span className="ml-2 text-xs text-white/40">{share.toFixed(0)}%</span>
                   </span>
                 </div>
-                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-100">
+                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/10">
                   <div
                     className="h-full rounded-full"
                     style={{ width: `${share}%`, backgroundColor: categoryColor(category) }}

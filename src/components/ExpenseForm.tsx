@@ -103,13 +103,13 @@ export function ExpenseForm({ onAdd, defaultDate }: Props) {
 
         <button
           type="submit"
-          className="h-[38px] rounded-xl bg-neutral-900 px-5 text-sm font-medium text-white transition hover:bg-neutral-700"
+          className="h-[38px] rounded-xl bg-white px-5 text-sm font-medium text-neutral-900 transition hover:bg-white/80"
         >
           Agregar
         </button>
       </div>
 
-      {error && <p className="mt-3 text-xs text-red-600">{error}</p>}
+      {error && <p className="mt-3 text-xs text-red-300">{error}</p>}
     </form>
   )
 }

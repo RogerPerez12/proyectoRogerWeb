@@ -19,7 +19,7 @@ export function DataMenu({ currency, onCurrencyChange, onExportJSON, onExportCSV
   }
 
   const buttonClass =
-    'rounded-xl border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium text-neutral-600 transition hover:border-neutral-900 hover:text-neutral-900'
+    'rounded-xl border border-white/10 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-white/70 backdrop-blur-xl transition hover:border-white/40 hover:text-white'
 
   return (
     <div className="flex flex-wrap items-center gap-1.5">
@@ -30,7 +30,7 @@ export function DataMenu({ currency, onCurrencyChange, onExportJSON, onExportCSV
         className={buttonClass}
       >
         {CURRENCIES.map((option) => (
-          <option key={option} value={option}>
+          <option key={option} value={option} className="bg-[#12121c] text-neutral-100">
             {option}
           </option>
         ))}

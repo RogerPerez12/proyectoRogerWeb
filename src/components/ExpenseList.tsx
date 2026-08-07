@@ -21,7 +21,7 @@ export function ExpenseList({ expenses, currency, onDelete }: Props) {
       <h2 className="text-sm font-semibold">Movimientos</h2>
 
       {dates.length === 0 ?
-        <p className="py-10 text-center text-sm text-neutral-400">
+        <p className="py-10 text-center text-sm text-white/40">
           No hay gastos en este período. Agrega el primero arriba.
         </p>
       : <div className="mt-4 space-y-5">
@@ -29,12 +29,12 @@ export function ExpenseList({ expenses, currency, onDelete }: Props) {
             const dayTotal = groups[date].reduce((sum, expense) => sum + expense.amount, 0)
             return (
               <section key={date}>
-                <div className="flex items-baseline justify-between border-b border-neutral-100 pb-1.5">
-                  <h3 className="text-xs font-medium text-neutral-500">{formatDate(date)}</h3>
-                  <span className="text-xs tabular-nums text-neutral-500">{formatMoney(dayTotal, currency)}</span>
+                <div className="flex items-baseline justify-between border-b border-white/10 pb-1.5">
+                  <h3 className="text-xs font-medium text-white/50">{formatDate(date)}</h3>
+                  <span className="text-xs tabular-nums text-white/50">{formatMoney(dayTotal, currency)}</span>
                 </div>
 
-                <ul className="divide-y divide-neutral-100">
+                <ul className="divide-y divide-white/5">
                   {groups[date].map((expense) => (
                     <li key={expense.id} className="group flex items-center gap-3 py-2.5">
                       <span
@@ -43,14 +43,14 @@ export function ExpenseList({ expenses, currency, onDelete }: Props) {
                       />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm">{expense.note || expense.category}</p>
-                        {expense.note && <p className="text-xs text-neutral-400">{expense.category}</p>}
+                        {expense.note && <p className="text-xs text-white/40">{expense.category}</p>}
                       </div>
                       <span className="text-sm tabular-nums">{formatMoney(expense.amount, currency)}</span>
                       <button
                         type="button"
                         aria-label={`Eliminar gasto de ${formatMoney(expense.amount, currency)}`}
                         onClick={() => onDelete(expense.id)}
-                        className="rounded-lg px-2 py-1 text-xs text-neutral-400 opacity-0 transition hover:bg-red-50 hover:text-red-600 focus:opacity-100 group-hover:opacity-100"
+                        className="rounded-lg px-2 py-1 text-xs text-white/40 opacity-0 transition hover:bg-rose-500/15 hover:text-rose-300 focus:opacity-100 group-hover:opacity-100"
                       >
                         Eliminar
                       </button>

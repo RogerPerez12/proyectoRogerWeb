@@ -108,7 +108,7 @@ export default function App() {
       <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-xl font-semibold tracking-tight">Gastos</h1>
-          <p className="mt-1 text-sm text-neutral-500">
+          <p className="mt-1 text-sm text-white/50">
             Tus datos se guardan solo en este navegador. Exporta un respaldo para no perderlos.
           </p>
         </div>
@@ -122,7 +122,7 @@ export default function App() {
       </header>
 
       {message && (
-        <p className="mb-4 rounded-xl border border-neutral-200 bg-white px-4 py-2 text-sm text-neutral-600">
+        <p className="mb-4 rounded-xl border border-white/10 bg-white/[0.06] px-4 py-2 text-sm text-white/70 backdrop-blur-xl">
           {message}
         </p>
       )}
@@ -157,7 +157,7 @@ export default function App() {
         <ExpenseList expenses={visible} currency={currency} onDelete={deleteExpense} />
       </div>
 
-      <footer className="mt-10 text-center text-xs text-neutral-400">
+      <footer className="mt-10 text-center text-xs text-white/40">
         Sin cuentas ni servidores · {expenses.length} gastos guardados
       </footer>
     </div>

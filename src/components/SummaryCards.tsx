@@ -16,16 +16,16 @@ export function SummaryCards({ total, previousTotal, count, dailyAverage, curren
   return (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <div className="card">
-        <p className="text-xs text-neutral-500">Total del período</p>
+        <p className="text-xs text-white/50">Total del período</p>
         <p className="mt-1 text-2xl font-semibold tabular-nums">{formatMoney(total, currency)}</p>
       </div>
 
       <div className="card">
-        <p className="text-xs text-neutral-500">vs. {periodLabel} anterior</p>
+        <p className="text-xs text-white/50">vs. {periodLabel} anterior</p>
         <p
           className={`mt-1 text-2xl font-semibold tabular-nums ${
-            diff > 0 ? 'text-red-600'
-            : diff < 0 ? 'text-emerald-600'
+            diff > 0 ? 'text-rose-300'
+            : diff < 0 ? 'text-emerald-300'
             : ''
           }`}
         >
@@ -33,7 +33,7 @@ export function SummaryCards({ total, previousTotal, count, dailyAverage, curren
           {formatMoney(diff, currency)}
         </p>
         {percent !== null && (
-          <p className="mt-1 text-xs text-neutral-400">
+          <p className="mt-1 text-xs text-white/40">
             {percent > 0 ? '+' : ''}
             {percent.toFixed(0)}% respecto a {formatMoney(previousTotal, currency)}
           </p>
@@ -41,12 +41,12 @@ export function SummaryCards({ total, previousTotal, count, dailyAverage, curren
       </div>
 
       <div className="card">
-        <p className="text-xs text-neutral-500">Gastos registrados</p>
+        <p className="text-xs text-white/50">Gastos registrados</p>
         <p className="mt-1 text-2xl font-semibold tabular-nums">{count}</p>
       </div>
 
       <div className="card">
-        <p className="text-xs text-neutral-500">Promedio por día</p>
+        <p className="text-xs text-white/50">Promedio por día</p>
         <p className="mt-1 text-2xl font-semibold tabular-nums">{formatMoney(dailyAverage, currency)}</p>
       </div>
     </div>
